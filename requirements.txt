@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# AI Chatbot Platform — Backend Dependencies
+# Python 3.12+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# Pydantic v2 + settings management
+pydantic==2.11.7
+pydantic-settings==2.7.1
+email-validator==2.2.0   # required for pydantic.EmailStr (used in app/schemas/auth.py)
+
+# Supabase client
+supabase==2.31.0
+
+# HTTP client (async, streaming)
+httpx==0.28.1
+
+# JWT verification (crypto extra required for ES256/RS256 — Supabase's
+# asymmetric JWKS signing keys; plain PyJWT only supports HS256 out of the box)
+PyJWT[crypto]==2.12.1
+
+# Async utilities
+anyio==4.7.0
+
+# Logging
+python-json-logger==3.2.1
+
+# ─── Development / Testing (not installed in production) ──────────────────────
+# pytest==8.3.4
+# pytest-asyncio==0.24.0
+# pytest-cov==6.0.0
+# httpx==0.28.1   # already above
+# factory-boy==3.3.1

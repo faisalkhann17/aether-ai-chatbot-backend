@@ -1,0 +1,33 @@
+# render.yaml — Render deployment configuration
+# https://render.com/docs/blueprint-spec
+#
+# Deploy: connect your GitHub repo on Render and it will detect this file.
+
+services:
+  - type: web
+    name: ai-chatbot-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: oregon           # us-west-2 — change if needed
+    plan: free               # Render Free Tier
+    healthCheckPath: /health
+
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+
+      # ── Set these in the Render Dashboard (never commit real values) ──
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
